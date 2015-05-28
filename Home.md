@@ -36,3 +36,4 @@ However, the dataset has other 16 attributes which we will not considered for th
 
 An overview of the steps that I have considered for this sentiment analysis is stated below. 
   
+![Process](https://github.com/naimulhuq/Capstone/blob/master/MOT1.550.eenie_.jpg)
