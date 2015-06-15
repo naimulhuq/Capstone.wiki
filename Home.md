@@ -1,6 +1,6 @@
 # Airline Twitter Sentiment Analysis
 
-## Introduction
+## 1.0 Introduction
 
 Anyone who travels regularly recognizes that airlines struggle to deliver a consistent, positive customer experience. Through extensive interview and survey work, the American Customer Satisfaction Index (http://theacsi.org/) quantifies this impression. As a group, airlines fall close to the bottom of their industry rankings, just above the Postal Service, Health Insurance, Television and Internet Service companies.  
 
@@ -23,7 +23,7 @@ The purpose of this report is to perform a “Sentiment Analysis” job about pr
 * Tokenize texts and build a model with unigrams  
 * Check the prediction of the model with reality through Naïve Bayes   
 
-## Dataset
+## 2.0 Dataset
 
 I have used “Airline Twitter Sentiment” dataset from “CrowdFlower” website. 
 
@@ -44,7 +44,7 @@ However, the dataset has other 16 attributes which I have not considered for thi
 
 Source: http://www.crowdflower.com/data-for-everyone (added: February 12, 2015 by CrowdFlower)
 
-## Approach
+## 3.0 Approach
 
 An overview of the steps that I have considered for this sentiment analysis is stated below. 
 
@@ -173,3 +173,39 @@ The Naive Bayes makes the simplifying assumption that all the features are indep
 
 #### 8.3 Performance criteria 
 * I have evaluated the performance through Confusion matrix
+
+## 4.0 Result
+
+### 4.1 Sentiment analysis of Airline Tweets based on Polarity
+
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/plot%20distribution%20of%20Polarity.jpeg) 
+
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Polarity%20Count.JPG)
+
+#### Interpretation
+
+We have labeled the twitter texts against polarity – positive, negative and neutral. From the above illustration, we can inferred that out of 14427 texts 5064 texts (35%) are related with travellers negative emotional state and 4228 texts (29%) are related with positive emotional state. Remaining 36% texts are representing neutral state of emotion. 
+
+The finding confirms that there are issues related with travel experience which needs to be fixed. We will further analyze the negative tweets to identify the root cause of such negative experience of the travellers. 
+
+### 4.2 Comparison Cloud
+
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Comparison%20Cloud.jpeg)
+
+#### Interpretation
+
+In this phase of my analysis I have performed text mining activities. To perform this task I have separated the texts by polarity, removed stop words, applied stemming and created a term document matrix with key words labeled by polarity. The result is illustrated above through a comparison cloud. 
+ 
+From the above illustration, we can observe that a major area of the comparison cloud is highlighted as concern or focus area which includes all the terms associated with travellers negative emotional state. This result is driven by the experience that air travellers received during their flight journey.
+
+If we further analyze this cloud, we can state that the most dominant term is “Flight” and it is highlighted in the negative polarity region. Other few important terms from negative polarity region are – “Need”, “Get”, “Cancel”, “Reserve”, “Lost”, “Delay”, “Stuck” etc. We can also observe terms from positive polarity region such as; “Thanks”, “Help” etc. However, in this analysis we will primarily focus on terms from negative polarity region to justify our study purpose.  
+
+### 4.3 Word Cloud
+ 
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Top%20100%20Words.jpeg)
+
+https://github.com/naimulhuq/Capstone/blob/master/Graph/Top%2050%20Terms.jpeg
+
+#### Interpretation
+
+In this phase of my analysis I have performed text mining activities with top 100 selected terms. These are the terms which occurred most frequently in the analysis dataset. 
