@@ -23,6 +23,7 @@ The purpose of this report is to perform a “Sentiment Analysis” job about pr
 * Tokenize texts and build a model with unigrams  
 * Check the prediction of the model with reality through Naïve Bayes   
 
+
 ## 2.0 Dataset
 
 I have used “Airline Twitter Sentiment” dataset from “CrowdFlower” website. 
@@ -43,6 +44,7 @@ text	          | Factor
 However, the dataset has other 16 attributes which I have not considered for this analysis. These attributes are: created_at, golden, missed, started_at, tained, channel, trust, worker_id, region, ip, negativereason, airline_sentiment_gold, name, negativereason_gold, retweet_count, tweet_created, user_timezone, tweet_coord, airline_sentiment, tweet_id, tweet_location.    
 
 Source: http://www.crowdflower.com/data-for-everyone (added: February 12, 2015 by CrowdFlower)
+
 
 ## 3.0 Approach
 
@@ -174,6 +176,7 @@ The Naive Bayes makes the simplifying assumption that all the features are indep
 #### 8.3 Performance criteria 
 * I have evaluated the performance through Confusion matrix
 
+
 ## 4.0 Result
 
 ### 4.1 Sentiment analysis of Airline Tweets based on Polarity
@@ -204,8 +207,105 @@ If we further analyze this cloud, we can state that the most dominant term is �
  
 ![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Top%20100%20Words.jpeg)
 
-https://github.com/naimulhuq/Capstone/blob/master/Graph/Top%2050%20Terms.jpeg
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Top%2050%20Terms.jpeg)
 
 #### Interpretation
 
 In this phase of my analysis I have performed text mining activities with top 100 selected terms. These are the terms which occurred most frequently in the analysis dataset. 
+
+### 4.4 Text Mining
+
+Interpretation
+
+In this phase of my analysis, I have randomly selected 15 terms from the above table composed with 100 most important terms to determine association with airline’s service quality. I will randomly pick tweets or comments from the dataset based on these 5 groups of unigrams. It will allow us to identify the root causes which are affecting the service quality of airlines.     
+  
+### 4.5 Text Mining (Association of Key Terms with Tweets) 
+
+#### Keyword: Seat
+“booked flight mnth ago seat confirmed small plane arrived and was not allowed to board bcs no seat horrible service” - US Airways
+
+#### Keyword: Service / Crew 
+“serious display of poor customer service exhibited by flight crew today new American airline cheap slogan not motto” - US Airways
+
+#### Keyword: Bag
+“forces us to check our baby bag on overbooked flight complains to wife that we need to much for our baby united has no baby meals” - United
+
+#### Keyword: Lost 
+“first you lost all my bags now you cancel my flight home min wait to talk to somebody poor service not good enough” – United
+
+#### Keyword: Cancelled / Luggage
+“after a canceled flight and delays you lost my luggage again you’re the worst disgraceful awful company horrible service” - United
+
+#### Keyword: Delayed
+“the hotel you sent us to wouldn’t take the voucher our flight was delayed then cancelled then delayed again hours and counting” - United
+
+#### Keyword: Time
+“possibly the worst airline gave them three chances second time in weeks a flight has been delayed and or cancelled due to mechanics” – United
+
+#### Keyword: Worst
+“you are the worst airline in the world from your crap website to your worthless app to your late flight you suck just shut down” - United
+
+#### Keyword: Agent
+“delayed again by united gate agent was borderline rude when i asked her a flight status question what is happening to united” - United
+
+#### Keyword: Ticket
+“i had to purchase a ticket that i never would have had to buy had the flight not been cancelled terrible customer service” - US Airways 
+
+
+From the above text mining analysis we have identified 3 broad areas where airline operators have scope for improvement. These areas are – Flight schedule, Customer Service, Baggage security. I have briefly touched all three broad areas as follows:          
+
+
+#### 4.5.1 Flight Schedule 
+
+Most of the travellers have complaint about the effective schedule of airlines. It has been observed that most of the time negative experiences generated whenever a scheduled flight gets delayed or canceled. In that circumstance, passengers either required to pay extra amount to buy any alternate tickets or stay at airport for indefinite period.  
+
+#### 4.5.2 Customer Service 
+
+Airline passengers faced rude and unfriendly behavior from customer service representatives/agents/air crews/other flight attendances. This type of behavior always generated negative customer experience and impacted the brand image of an organization. During an event of flight delay or cancellation, such unprofessional behavior can fuel the dissatisfaction even more.           
+
+#### 4.5.3 Baggage Security 
+
+It has been observed that airline traveler's have an issue with lost baggage followed by flight cancellation or delay. In some cases, traveller reached the destination without baggage. This type of incident always raised question about the credibility and reliability of service provider.   
+
+### 4.6 Recommendation 
+
+Following recommendation can be considered to resolve root causes and increase customer satisfaction.  
+
+* In case of any delay for a scheduled flight, airline operators should arrange meal for the travellers as a token of gesture. If the flight delays for a longer duration, hotel accommodation should be arranged with necessary meal voucher. In case of any cancellation, airline should take the responsibility to arrange an alternate plane from other available operators without any additional payment from the travellers. Most importantly, the customer service should update travellers on a frequent basis.
+
+* It is important that customer service employees or any front line employees of airline industry show proper respect and attitude towards a customer. Airline industry should maintain service level KPI’s where employees performance will be evaluated based on their achievement on service level KPI’s. Adequate training on customer service is mandatory where employees should learn how to deal with a customer during regular and crisis period. In case of airline industry, employers should consider soft skills as important as subject matter knowledge during the hiring phase.    
+
+* When a passenger deposit his/her baggage it is airline’s responsibility to keep it in a secure place and return it to the passenger upon arrival in the destination. The airline authority should take measures to ensure that all the baggage’s transfer into the flight and handle carefully during shipment. In case of any lost occurrence, airline operators should take the responsibility to compensate the passenger and show their sincere effort to find it.                 
+ 
+### 4.7 Naïve Bayes Model
+
+In this final step, I have used Naïve Bayes algorithm to check the accuracy of my model based on the unigrams. To check the model I have selected 100 most important terms / unigrams as sample. 
+
+![](https://github.com/naimulhuq/Capstone/blob/master/Graph/Confusion%20Matrix.JPG)
+
+#### Evaluation phase: 
+
+I have predicted the classes of the test instances. I have checked prediction against reality. 
+
+#### Performance criteria: 
+
+I have evaluated the performance through Confusion matrix. From the above summary table, we can observe that out of 14427 instances, we have correctly predicted all the 14427 instances. So, the accuracy level is 100%.  
+
+We can observe that out of total 14427 instances, 4620 are negative instances and 3648 are positive instances. We also have 6159 neutral instances.     
+
+So, we can summarize our result by stating that all these instances have an impact on the data-set or airline travelers travel experiences. Furthermore, we can state that it is a good model based on the accuracy result.
+
+
+## 5.0	Conclusion
+
+It is important for airline operators to understand traveler’s emotions and identify factors related to their services which might affect their brand preferences. Continuous improvement and ability to maintain high standard of service quality are essential elements for airline operators to sustain their business growth in a service driven industry.   
+
+However, in recent times, it has been observed that US airlines are struggling to deliver a consistent, positive customer experience. Air travelers have stated numerous issues related to their travel experiences in social media. During this study, I have tried to identify the root causes behind such negative customer experiences by analyzing air traveler’s relevant tweets.   
+
+Firstly, I have classified all the tweets based on polarity. Secondly, I have tokenized the texts and separated key words / terms based on polarity. Later on I have prepared a model with tokenized terms which assisted to understand traveler’s sentiment regarding the services of airline operators. As an outcome of the sentiment analysis, 3 broad areas were identified where airline operators have scope for improvement. These areas are – Flight schedule, Customer Service and Baggage security. 
+
+At the end, I have stated recommendations focusing on the identified broad areas. For instance, in case of any delay or cancellation of a regular flight, travelers should be compensated by offering hotel accommodation, meal or arrangement of alternate airline. To ensure positive customer experience, airline employees should give adequate focus on soft skills while dealing with a customer. Adaptability of customer oriented mindset is an essential element in this respect. Furthermore, airline authority should take necessary measures to ensure the security of traveller’s goods so that lost occurrences can be avoided or at least bring down to a minimum level. 
+
+Hence, I would like to conclude this report by stating the fact that it is important for airline operators to devise long term strategy with a customer focused mindset. “Customer first” mindset is the key to ensure positive customer experience and long term business sustainability in this industry. 
+  
+  
