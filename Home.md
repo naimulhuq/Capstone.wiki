@@ -48,3 +48,86 @@ Source: http://www.crowdflower.com/data-for-everyone (added: February 12, 2015 b
 
 An overview of the steps that I have considered for this sentiment analysis is stated below. 
 
+Step-1: Download dataset from CrowdFlower
+
+I have downloaded the raw dataset of “Airline Twitter Sentiment” from “CrowdFlower” website. This dataset contains 27 attributes. However, I have selected 6 attributes with 55783 observations for the analysis and saved the new dataset as “Airline” in csv file format.         
+
+Step-2: Import dataset into R
+
+After import the dataset into R I have first checked the data characteristics to understand the dataset and afterwards removed the duplicate data to avoid any data duplication. 
+
+Step-3: Install libraries
+
+I have installed below libraries to perform the analysis. 
+
+3.1 Library (sentiment) 
+Sentiment is a R package with tools for sentiment analysis including Bayesian classifiers for positivity/negativity and emotion classification.
+
+3.2 Library (tm) 
+This is a text mining package. This package will be used to perform below tasks. 
+
+#Clean unstructured twitter texts to perform sentiment analysis (e.g. remove numbers, remove punctuation, strip whitespace, remove words, stop words, stem document)
+
+#Constructs or coerces to a term-document matrix or a document-term matrix after separating words from twitter texts (e.g. Term Document Matrix, Document Term Matrix) 
+
+#Remove Sparse Terms from a Term-Document Matrix (e.g. Remove Sparse Terms) 
+
+#Find associations in a document term or term document matrix (e.g. find assocs, find frequent terms) 
+      
+3.3 Library (plyr) 
+Tools for splitting, applying and combining data (e.g. laply) 
+
+3.4 Library (Rstem) 
+Rstem package provides an interface to C code that performs stemming on words.
+
+3.5 Library (SnowballC) 
+An R interface to the C libstemmer library that implements Porter's word stemming algorithm for collapsing words to a common root to aid comparison of vocabulary.
+
+3.6 Library (RWeka) 
+Weka is a collection of machine learning algorithms for data mining tasks written in Java, containing tools for data pre-processing, classification, regression, clustering, association rules, and visualization.
+
+3.7 Library (ggplot2) 
+This is a data visualization package in R. 
+
+3.8 Library (wordcloud) 
+Plot a cloud comparing the frequencies of words across documents. (e.g. comparison cloud) 
+
+3.9 Library (RColorBrewer) 
+Provides color schemes for maps and other graphics.  
+
+3.10 Library (NLP) 
+Basic classes and methods for Natural Language Processing (e.g. tokenize texts).
+
+3.11 Library (slam) 
+Sparse lightweight arrays and matrices (e.g. find frequency from unigrams). 
+
+3.12 Library (klaR) 
+Implementation of naive bayes in R. 
+
+3.13 Library (caret) 
+Experimental design. 
+
+3.14 Library (e1071) 
+Confusion matrix. 
+
+3.15 Library (MASS) 
+Support functions and datasets for Venables and Ripley's MASS. 
+
+3.16 Library (lattice) 
+Support Lattice Graphics
+
+Step-4: Prepare text for sentiment analysis
+
+In this step, I have cleaned the data (twitter texts) and prepared for sentiment analysis. This task required to perform a series of tasks which are stated below.    
+
+•	removed retweet entities
+•	removed at people
+•	removed punctuation
+•	removed numbers
+•	removed html links
+•	removed unnecessary spaces
+•	defined "to lower error handling" function 
+•	applied lower case 
+•	removed NAs in air_txt
+•	erased characters that are not alphabetic, spaces or apostrophes
+
