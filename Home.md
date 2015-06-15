@@ -43,3 +43,7 @@ However, the dataset has other 16 attributes which I have not considered for thi
 
 Source: http://www.crowdflower.com/data-for-everyone (added: February 12, 2015 by CrowdFlower)
 
+## Approach
+
+An overview of the steps that I have considered for this sentiment analysis is stated below. 
+
