@@ -18,10 +18,10 @@ US airlines struggle to deliver a consistent, positive customer experience. Air 
 
 The purpose of this report is to perform a “Sentiment Analysis” job about problems of each major U.S. airlines regarding their services. I will classify tweets based on polarity. The classification of polarity function will allow us to classify some text as positive or negative. I will tokenize the texts and separate key words based on polarity. I will prepare a model with tokenized terms which will assist airline operators to understand traveller’s sentiment regarding their services. Finally, I will run Naïve Bayes to check the accuracy of the model.      
 
-• Perform sentiment analysis
-• Perform exploratory data analysis 
-• Tokenize texts and build a model with unigrams  
-• Check the prediction of the model with reality through Naïve Bayes   
+* Perform sentiment analysis
+* Perform exploratory data analysis 
+* Tokenize texts and build a model with unigrams  
+* Check the prediction of the model with reality through Naïve Bayes   
 
 ## Dataset
 
@@ -130,3 +130,46 @@ In this step, I have cleaned the data (twitter texts) and prepared for sentiment
 * applied lower case 
 * removed NAs in air_txt
 * erased characters that are not alphabetic, spaces or apostrophes
+
+### Step-5: Labeled tweets by polarity   
+
+Tweets can be labeled either by emotion or polarity. In this analysis I have considered polarity option. In this phase, I have performed a series of tasks which are stated below.     
+
+#### 5.1 Classify polarity
+
+I have used “Voter” algorithm to classify polarity. We can perform the same task through “Bayes” algorithm. I have labeled the twitter texts against – positive, negative and neutral. 
+
+#### 5.2 Create data frame with the results and obtain some general statistics
+
+After classification of polarity I have created a new data frame with 2 observations – text and polarity. So, this new data frame contains twitter texts which are labeled by polarity. 
+   
+#### 5.3 Plot distribution of polarity 
+
+I have used ggplot library to illustrate the distribution of polarity. The graphical representation will show us a good indication about the actual emotion of airline travellers regarding their travel experiences. 
+
+### Step-6: Labeled key words by polarity 
+
+In this step, I have separated the texts by polarity, removed stop words, applied stemming and created a term document matrix with key words labeled by polarity. 
+
+From this matrix, I can now identify frequent words which are related to airline traveller’s emotions. 
+I have used comparison cloud and word cloud to visualize the findings. With comparison cloud, I have illustrated key words against polarity. With word cloud, I have illustrated key 100 words that we have extracted from the texts. 
+
+### Step-7: Tokenize texts
+
+In this step, I have tokenized the texts from “Airline” dataset so that I can prepare a model with tokenized terms. 
+
+After tokenization, I have selected 100 most important terms based on frequency and created a data frame with unigrams labeled with polarity. This model will be used later as a sample of input to check the accuracy through Naïve Bayes algorithm.
+
+### Step-8: Build Model
+
+In this final step, I have used Naïve Bayes algorithm to check the accuracy of my model based on unigrams. To check the model I have selected 100 most important terms / unigrams as sample. 
+
+#### 8.1 Naive Bayes Model
+
+The Naive Bayes makes the simplifying assumption that all the features are independent. In other words and in the context of Sentiment Analysis, each token (word or group of words) contributes independently to the sentiment of the whole sentence. Even if this assumption may seem too restrictive, Naive Bayes gives good results as it does not over fit.
+
+#### 8.2 Evaluation phase
+* I have predicted the classes of the test instances. I have checked prediction against reality. 
+
+#### 8.3 Performance criteria 
+* I have evaluated the performance through Confusion matrix
