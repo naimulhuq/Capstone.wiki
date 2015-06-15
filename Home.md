@@ -4,7 +4,7 @@
 
 Anyone who travels regularly recognizes that airlines struggle to deliver a consistent, positive customer experience. Through extensive interview and survey work, the American Customer Satisfaction Index (http://theacsi.org/) quantifies this impression. As a group, airlines fall close to the bottom of their industry rankings, just above the Postal Service, Health Insurance, Television and Internet Service companies.  
 
-https://github.com/naimulhuq/Capstone/blob/master/Graph/ACSI%20Industry%20Score.PNG
+![ACSI Survey Ranking ](https://github.com/naimulhuq/Capstone/blob/master/Graph/ACSI%20Industry%20Score.PNG)
 
 ### Brief context about the problem
 
